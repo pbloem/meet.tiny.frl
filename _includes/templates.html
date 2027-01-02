@@ -1,0 +1,50 @@
+{% raw %}
+
+<script id="pollbody" type="text/x-jsrender">
+	<form id="poll">
+		<h2>{{>title}} ({{>count}} votes)</h2>
+		<div class="description">
+			{{>description}}
+		</div>
+
+		<label for="name">Name</label>
+		<input type="text" name="name" />
+
+		<ul class="options">
+		</ul>
+
+		<button type="submit" class="submit">save</button> 
+	</form>
+</script>
+
+<script id="polloption" type="text/x-jsrender">
+	<li>
+		<span>
+			<span class="fulldate"> {{>description}} </span> 
+			<button class="toggle" type="button" class="count" title="Click to toggle vote."> toggle </button> 
+			<span class="count">{{>count}}</span>
+		</span>
+
+		<span class="radio-buttons">
+			<input class="no" type="radio" name="{{>optname}}" value="no" checked />
+			<label for="no">No</label>
+			<input class="needsbe" type="radio" name="{{>optname}}" value="needsbe"  />
+			<label for="needs">Needs Be</label>
+			<input class="yes" type="radio" name="{{>optname}}" value="yes"  />
+			<label for="yes">Yes</label>
+		</span>
+
+		<div class="voters">
+			<ul>{{for voters}}
+				<li>{{: }}</li>
+			{{/for}}</ul>
+		</div>
+
+	</li>
+</script>
+
+<script id="message" type="text/x-jsrender">
+	<span class="message">{{>m}}</span>
+</script>
+
+{% endraw %}

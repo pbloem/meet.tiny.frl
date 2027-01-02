@@ -1,0 +1,174 @@
+:root {
+
+    --red: rgb(218, 0, 0);
+    --light-red: rgb(247, 144, 144);
+    --green: rgb(0, 104, 0);
+    --light-green: rgb(137, 192, 137);
+    --orange: orange;
+    --light-orange: rgb(255, 217, 147);
+
+}
+
+
+html {
+    background: #eee;
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    box-sizing: border-box;
+    min-height: 100dvh;
+
+    background: white;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2em 5em 5em 5em;
+
+    flex-grow: 1;
+}
+
+
+ul.options {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+
+    grid-template-rows: repeat(calc(7*4), 0.75rem); /* 15-minute rows (3rem = 1hr) */
+    grid-auto-columns: minmax(0, 1fr);
+
+    list-style: none;
+
+    background: repeating-linear-gradient(#eee 0 1px, transparent 1px 3rem); /* hour lines: 3 rem=1hour */
+
+}
+
+ul.options li {
+    grid-row: calc(var(--start) + 1) / span var(--length);
+
+    background: #eee;
+    border: solid 0px #ddd;
+
+    min-height: .75rem;
+    position: relative;
+}
+
+
+ul.options span.fulldate {
+    display: none;
+}
+
+ul.options .voters {
+    display: none;
+}
+
+ul.options .radio-buttons {
+    display: none;
+}
+
+.options li .count {
+    background: inherit;
+    color: white;
+
+    /* text-shadow: -0.5px -0.5px 0px rgba(255, 255, 255, 0.6), */
+    /* .5px .5px 0px rgba(0, 0, 0, 0.4); */
+
+    display: block;
+    position: absolute;
+
+    top: -0.5em;
+    right: -0.5em;
+
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: 1em;
+    border-radius: 0.6rem;
+
+    line-height: 1em;
+    vertical-align: middle;
+    text-align: center;
+
+    display: grid;
+    place-items: center;
+}
+
+.options li button.toggle::before {
+    
+    position: absolute;
+    display: block;
+
+    top: 0;
+    left: 0;
+
+    display: grid;
+    place-content: center; /* was place-items */
+    line-height: 1;
+
+    margin: 0;
+    padding: 0;
+
+    inset: 0;
+
+    font-size: min(1.5rem, 100cqh)
+}
+
+.options li:has(input.yes:checked) {
+    background: var(--light-green);
+    border-color: var(--green);
+}
+.options li:has(input.yes:checked) button.toggle::before {
+    content: "✓" / "";
+    color: var(--green);
+}
+.options li:has(input.yes:checked) .count {
+    background: var(--light-green);
+    color: white;
+}
+
+.options li:has(input.no:checked) {
+    background: var(--light-red);
+    border-color: var(--red);    
+}
+.options li:has(input.no:checked) button.toggle::before {
+    content: "×" / "";
+    color: var(--red);
+}
+.options li:has(input.no:checked) .count {
+    background: var(--light-red);
+    color: white;
+}
+
+.options li:has(input.needsbe:checked) {
+    background: var(--light-orange);
+    border-color: var(--orange);
+}
+.options li:has(input.needsbe:checked) button.toggle::before {
+    content: "~" / "";
+    color: var(--orange);
+}
+.options li:has(input.needsbe:checked) .count {
+    background: var(--light-orange);
+    color: white;
+}
+
+.options li button {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+    vertical-align: top;
+
+    text-align: right;
+    z-index: 1;
+
+    margin: 0;
+    padding: 0;
+
+    font-size: 0;
+
+    container-type: size;
+}
